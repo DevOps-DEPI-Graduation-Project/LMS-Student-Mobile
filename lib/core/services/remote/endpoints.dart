@@ -1,11 +1,12 @@
 class EndPoint {
   static String localUrl = "http://192.168.1.10:8000/api";
-  static String remoteUrl =
-      "http://lms-env.eba-8nbnpx42.us-east-1.elasticbeanstalk.com/api";
+  static String remoteUrl = "https://api.example.invalid/api";
 
+  // CI uses a non-routable placeholder. Release builds must pass the real
+  // HTTPS API origin, including /api, via --dart-define=API_BASE_URL=...
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://lms-env.eba-8nbnpx42.us-east-1.elasticbeanstalk.com/api',
+    defaultValue: 'https://api.example.invalid/api',
   );
   static String get mediaBaseUrl => baseUrl.replaceFirst('/api', '');
 
@@ -14,7 +15,6 @@ class EndPoint {
   static String register = "/auth/register/"; // done
   static String changePassword = "/auth/change-password/";
   static String logout = "/auth/logout/"; //
-
   static String forgotPassword = "/auth/forgot-password/"; // done
   static String resendOtp = "/auth/resend-otp/"; // done
   static String resetPassword = "/auth/reset-password/"; // done
@@ -30,7 +30,7 @@ class EndPoint {
   static String courseVideos(String slug) => "/courses/$slug/videos/";
   static String courseMaterials(String slug) => "/courses/$slug/materials/";
   static String videoComplete(String videoSlug) => "/video-complete/$videoSlug/";
-  static String courseRating(String courseSlug) =>"/courses/rate/$courseSlug/";
+  static String courseRating(String courseSlug) => "/courses/rate/$courseSlug/";
 
   // packages
   static String allPackages = "/packages/all/";
@@ -41,11 +41,10 @@ class EndPoint {
   static String updateProfile(String slug) => '/students/$slug/';
 
   // quiz
-  static String allQuizzzesByCourse(String courseSlug) =>"/courses/$courseSlug/quizzes/";
+  static String allQuizzzesByCourse(String courseSlug) => "/courses/$courseSlug/quizzes/";
   static String quizQuestions(String quizSlug) => "/quizzes/$quizSlug/questions/";
   static String submitQuiz(String quizSlug) => "/quizzes/$quizSlug/submit/";
   static String quizResults(String quizSlug) => "/quizzes/$quizSlug/my-results/";
-
 
   // instructor
   static String instructorProfile(String slug) => '/instructors/$slug/';
