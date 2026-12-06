@@ -3,7 +3,10 @@ class EndPoint {
   static String remoteUrl =
       "http://lms-env.eba-8nbnpx42.us-east-1.elasticbeanstalk.com/api";
 
-  static String baseUrl = remoteUrl;
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://lms-env.eba-8nbnpx42.us-east-1.elasticbeanstalk.com/api',
+  );
   static String get mediaBaseUrl => baseUrl.replaceFirst('/api', '');
 
   // auth
